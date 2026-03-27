@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerLaunch - Job Listings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #6C4CF1;
+            --purple-hover: #5A3FD8;
+            --bg-light: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-primary: #1E293B;
+            --text-secondary: #64748B;
+            --border-color: #E2E8F0;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--card-bg);
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-purple), #8B5CF6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            text-decoration: none;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-purple);
+            color: white;
+            border-color: var(--primary-purple);
+        }
+
+        .btn-primary:hover {
+            background: var(--purple-hover);
+            border-color: var(--purple-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-purple);
+            color: white;
+            border-color: var(--primary-purple);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary), #334155);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-weight: 500;
+        }
+
+        /* Search Section */
+        .search-section {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 300px;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--card-bg);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 0 3px rgba(108, 76, 241, 0.1);
+        }
+
+        .filter-select {
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            background: var(--card-bg);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary-purple);
+        }
+
+        /* Jobs Grid */
+        .jobs-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .jobs-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding: 0 1rem;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .jobs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .job-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .job-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-purple), #8B5CF6);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .job-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(108, 76, 241, 0.2);
+        }
+
+        .job-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .job-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .company-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-purple), #8B5CF6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .job-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .company-name {
+            color: var(--primary-purple);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .job-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item {
+            color: var(--text-secondary);
+        }
+
+        .job-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            background: #F1F5F9;
+            color: var(--text-secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .job-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        @media (max-width: 480px) {
+            .job-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                justify-content: center;
+            }
+        }
+
+        /* Responsive Navigation */
+        @media (max-width: 768px) {
+            .nav-buttons {
+                gap: 0.5rem;
+            }
+            
+            .btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">CareerLaunch</div>
+            <div class="nav-buttons">
+                <a href="#" class="btn btn-outline">Login</a>
+                <a href="#" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Discover Your Next Opportunity</h1>
+        <p>9 positions from top companies waiting for you</p>
+        
+        <!-- Search Section -->
+        <div class="search-section">
+            <input type="text" class="search-input" placeholder="Search by title, company, or skills...">
+            <select class="filter-select">
+                <option>All</option>
+                <option>Internship</option>
+                <option>Full-time</option>
+                <option>Remote</option>
+            </select>
+        </div>
+    </section>
+
+    <!-- Jobs Grid -->
+    <div class="jobs-grid">
+        <!-- Job Card 1 -->
+        <div class="job-card">
+            <div class="job-header">
+                <div class="company-logo">G</div>
+                <div>
+                    <div class="job-title">Software Engineering Intern</div>
+                    <div class="company-name">Google</div>
+                </div>
+            </div>
+            <p class="job-description">
+                Work on cutting-edge web technologies and contribute to products used by billions.
+            </p>
+            <div class="job-meta">
+                <span class="meta-item">📍 San Francisco, CA</span>
+                <span class="meta-item">Internship</span>
+                <span class="meta-item">$25/hr</span>
+            </div>
+            <div class="job-tags">
+                <span class="tag">JavaScript</span>
+                <span class="tag">React</span>
+                <span class="tag">TypeScript</span>
+            </div>
+            <div class="job-actions">
+                <button class="btn btn-outline">View Details</button>
+                <a href="file:///C:/Users/DUBAI%20LAPTOP/Desktop/%D9%87%D8%A8%D8%AF/m.html" class="btn" >Apply Now</a>
+                <!-- <button class="btn btn-primary">Apply Now</button> -->
+            </div>
+        </div>
+
+        <!-- Job Card 2 -->
+        <div class="job-card">
+            <div class="job-header">
+                <div class="company-logo">M</div>
+                <div>
+                    <div class="job-title">Product Designer Intern</div>
+                    <div class="company-name">Meta</div>
+                </div>
+            </div>
+            <p class="job-description">
+                Design intuitive user experiences for our social platforms reaching 3B+ users.
+            </p>
+            <div class="job-meta">
+                <span class="meta-item">📍 Remote</span>
+                <span class="meta-item">Internship</span>
+            </div>
+            <div class="job-tags">
+                <span class="tag">Figma</span>
+                <span class="tag">UI/UX</span>
+                <span class="tag">Design</span>
+            </div>
+            <div class="job-actions">
+                <button class="btn btn-outline">View Details</button>
+                 <a href="file:///C:/Users/DUBAI%20LAPTOP/Desktop/%D9%87%D8%A8%D8%AF/m.html" class="btn" >Apply Now</a>
+            </div>
+        </div>
+
+        <!-- Job Card 3 -->
+        <div class="job-card">
+            <div class="job-header">
+                <div class="company-logo">A</div>
+                <div>
+                    <div class="job-title">Data Analyst Intern</div>
+                    <div class="company-name">Amazon</div>
+                </div>
+            </div>
+            <p class="job-description">
+                Analyze large datasets to drive business decisions using advanced analytics tools.
+            </p>
+            <div class="job-meta">
+                <span class="meta-item">📍 Seattle, WA</span>
+                <span class="meta-item">Internship</span>
+                <span class="meta-item">$28/hr</span>
+            </div>
+            <div class="job-tags">
+                <span class="tag">SQL</span>
+                <span class="tag">Python</span>
+                <span class="tag">Tableau</span>
+            </div>
+            <div class="job-actions">
+                <button class="btn btn-outline">View Details</button>
+                 <a href="file:///C:/Users/DUBAI%20LAPTOP/Desktop/%D9%87%D8%A8%D8%AF/m.html" class="btn" >Apply Now</a>
+            </div>
+        </div>
+
+        <!-- Additional Job Cards (6 more to make 9 total) -->
+        <div class="job-card">
+            <div class="job-header">
+                <div class="company-logo">N</div>
+                <div>
+                    <div class="job-title">Marketing Intern</div>
+                    <div class="company-name">Netflix</div>
+                </div>
+            </div>
+            <p class="job-description">Develop growth marketing strategies for our streaming platform.</p>
+            <div class="job-meta">
+                <span class="meta-item">📍 Los Gatos, CA</span>
+                <span class="meta-item">Internship</span>
+            </div>
+            <div class="job-tags">
+                <span class="tag">Marketing</span>
+                <span class="tag">Analytics</span>
+            </div>
+            <div class="job-actions">
+                <button class="btn btn-outline">View Details</button>
+                 <a href="file:///C:/Users/DUBAI%20LAPTOP/Desktop/%D9%87%D8%A8%D8%AF/m.html" class="btn" >Apply Now</a>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="job-header">
+                <div class="company-logo">M</div>
+                <div>
+                    <div class="job-title">Frontend Developer</div>
+                    <div class="company-name">Microsoft</div>
+                </div>
+            </div>
+            <p class="job-description">Build responsive web applications using modern frameworks.</p>
+            <div class="job-meta">
+                <span class="meta-item">📍 Redmond, WA</span>
+                <span class="meta-item">Full-time</span>
+                <span class="meta-item">$85k/yr</span>
+            </div>
+            <div class="job-tags">
+                <span class="tag">React</span>
+                <span class="tag">TypeScript</span>
+            </div>
+            <div class="job-actions">
+                <button class="btn btn-outline">View Details</button>
+                 <a href="file:///C:/Users/DUBAI%20LAPTOP/Desktop/%D9%87%D8%A8%D8%AF/m.html" class="btn" >Apply Now</a>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="job-header">
+                <div class="company-logo">A</div>
+                <div>
+                    <div class="job-title">UX Researcher Intern</div>
+                    <div class="company-name">Apple</div>
+                </div>
+            </div>
+            <p class="job-description">Conduct user research to improve product experiences.</p>
+            <div class="job-meta">
+                <span class="meta-item">📍 Cupertino, CA</span>
+                <span class="meta-item">Internship</span>
+            </div>
+            <div class="job-tags">
+                <span class="tag">Research</span>
+                <span class="tag">UX</span>
+            </div>
+            <div class="job-actions">
+                <button class="btn btn-outline">View Details</button>
+                 <a href="file:///C:/Users/DUBAI%20LAPTOP/Desktop/%D9%87%D8%A8%D8%AF/m.html" class="btn" >Apply Now</a>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="job-header">
+                <div class="company-logo">S</div>
+                <div>
+                    <div class="job-title">Backend Developer Intern</div>
+                    <div class="company-name">Spotify</div>
+                </div>
+            </div>
+            <p class="job-description">Build scalable APIs for music streaming services.</p>
+            <div class="job-meta">
+                <span class="meta-item">📍 Remote</span>
+                <span class="meta-item">Internship</span>
+            </div>
+            <div class="job-tags">
+                <span class="tag">Node.js</span>
+                <span class="tag">Python</span>
+            </div>
+            <div class="job-actions">
+                <button class="btn btn-outline">View Details</button>
+                 <a href="file:///C:/Users/DUBAI%20LAPTOP/Desktop/%D9%87%D8%A8%D8%AF/m.html" class="btn" >Apply Now</a>
+            </div>
+        </div>
+
+        <div class="job-card">
+            <div class="job-header">
+                <div class="company-logo">T</div>
+                <div>
+                    <div class="job-title">Business Analyst Intern</div>
+                    <div class="company-name">Tesla</div>
+                </div>
+            </div>
+            <p class="job-description">Analyze business metrics to optimize operations.</p>
+            <div class="job-meta">
+                <span class="meta-item">📍 Austin, TX</span>
+                <span class="meta-item">Internship</span>
+                <span class="meta-item">$30/hr</span>
+            </div>
+            <div class="job-tags">
+                <span class="tag">Excel</span>
+                <span class="tag">SQL</span>
+            </div>
+            <div class="job-actions">
+                <button class="btn btn-outline">View Details</button>
+                <a href="file:///C:/Users/DUBAI%20LAPTOP/Desktop/%D9%87%D8%A8%D8%AF/m.html" class="btn" >Apply Now</a>
+            </div>
+        </div>
+
+        <!-- <div class="job-card">
+            <div class="job-header">
+                <div class="company-logo">U</div>
+                <div>
+                    < -->

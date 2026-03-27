@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Features Section - CareerConnect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-section: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --purple: linear-gradient(135deg, #a855f7, #9333ea);
+            --pink: linear-gradient(135deg, #ec4899, #db2777);
+            --teal: linear-gradient(135deg, #14b8a6, #0d9488);
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --radius: 24px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            line-height: 1.7;
+            color: var(--text-primary);
+            padding: 120px 20px;
+            min-height: 100vh;
+        }
+
+        .features-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--text-primary), #475569);
+            -webkit-background-clip: text;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto 80px;
+            line-height: 1.8;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 48px;
+            margin-top: 40px;
+        }
+
+        /* Responsive Grid */
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                max-width: 450px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1100px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 48px 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            position: relative;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .feature-card:nth-child(1) { transition-delay: 100ms; }
+        .feature-card:nth-child(2) { transition-delay: 200ms; }
+        .feature-card:nth-child(3) { transition-delay: 300ms; }
+
+        .feature-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-20px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+
+        .feature-icon {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 32px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+            position: relative;
+            z-index: 2;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+        }
+
+        .smart-matching .feature-icon {
+            background: var(--purple);
+            color: white;
+        }
+
+        .build-resume .feature-icon {
+            background: var(--pink);
+            color: white;
+        }
+
+        .grow-network .feature-icon {
+            background: var(--teal);
+            color: white;
+        }
+
+        .feature-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.3;
+            color: var(--text-primary);
+        }
+
+        .feature-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-weight: 400;
+            max-width: 100%;
+        }
+
+        /* Decorative elements */
+        .features-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .features-section::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -15%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 480px) {
+            body {
+                padding: 80px 16px;
+            }
+            
+            .features-section {
+                padding: 0;
+            }
+            
+            .feature-card {
+                padding: 40px 28px;
+            }
+            
+            .feature-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 32px;
+            }
+            
+            .section-subtitle {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Page load animation */
+        body {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.loaded {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <section class="features-section">
+        <h2 class="section-title">Powerful Features</h2>
+        <p class="section-subtitle">
+            Everything you need to kickstart your career journey with confidence
+        </p>
+        
+        <div class="features-grid">
+            <div class="feature-card smart-matching">
+                <div class="feature-icon">🎯</div>
+                <h3 class="feature-title">Smart Matching</h3>
+                <p class="feature-description">
+                    Find internships that match your skills and career goals perfectly using our AI-powered algorithm.
+                </p>
+            </div>
+
+            <div class="feature-card build-resume">
+                <div class="feature-icon">📄</div>
+                <h3 class="feature-title">Build Resume</h3>
+                <p class="feature-description">
+                    Create a professional CV that stands out and gets you hired with our intuitive resume builder.
+                </p>
+            </div>
+
+            <div class="feature-card grow-network">
+                <div class="feature-icon">👥</div>
+                <h3 class="feature-title">Grow Network</h3>
+                <p class="feature-description">
+                    Connect with companies and expand your professional network through our exclusive job board.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 🌟 Features Section Animation Controller
+        class FeaturesAnimator {
+            constructor() {
+                this.cards = document.querySelectorAll('.feature-card');
+                this.init();
+            }
+
+            init() {
+                this.animateCards();
+                this.bindHoverEffects();
+                this.pageLoadAnimation();
+            }
+
+            animateCards() {
+                // Staggered fade-in animation
+                this.cards.forEach((card, index) => {
+                    setTimeout(() => {
+                        card.classList.add('animate');
+                    }, 200 + (index * 150));
+                });
+            }
+
+            bindHoverEffects() {
+                this.cards.forEach(card => {
+                    // Enhanced hover with scale and rotation
+                    card.addEventListener('mouseenter', () => {
+                        const icon = card.querySelector('.feature-icon');
+                        card.style.transform = 'translateY(-20px) scale(1.02)';
+                        icon.style.transform = 'scale(1.1) rotate(10deg)';
+                    });
+
+                    card.addEventListener('mouseleave', () => {
+                        card.style.transform = 'translateY(0) scale(1)';
+                        card.querySelector('.feature-icon').style.transform = 'scale(1) rotate(0deg)';
+                    });
+
+                    // Micro-interaction on click
+                    card.addEventListener('click', () => {
+                        card.style.transform = 'scale(0.98)';
+                        setTimeout(() => {
+                            card.style.transform = 'translateY(0) scale(1)';
+                        }, 150);
+                    });
+                });
+            }
+
+            pageLoadAnimation() {
+                // Smooth page entrance
+                window.addEventListener('load', () => {
+                    document.body.classList.add('loaded');
+                });
+
+                // Intersection Observer for scroll animations
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                // Observe cards for scroll-triggered animation
+                this.cards.forEach(card => observer.observe(card));
+            }
+        }
+
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            new FeaturesAnimator();
+        });
+
+        // Preload critical resources for smooth animation
+        if ('fonts' in document) {
+            document.fonts.ready.then(() => {
+                document.body.classList.add('fonts-loaded');
+            });
+        }
+
+        // Smooth scroll behavior
+        document.documentElement.style.scrollBehavior = 'smooth';
+    </script>
+</body>
+</html>
